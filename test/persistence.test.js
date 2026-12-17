@@ -36,3 +36,15 @@ it.skipIf(!uri)('persists a versioned workspace and a stable history snapshot th
  await api.delete(path+'/runs/'+run.id).expect(204)
  expect((await api.get(path+'/runs').expect(200)).body.data).toEqual([])
 })
+
+it.skipIf(!uri)('atomically accepts only one of two concurrent saves at the same revision',async()=>{
+ const created=(await api.post('/api/projects').send(samples.saas).expect(201)).body.data
+ const path='/api/projects/'+created.id
+ const candidates=['Concurrent edit A','Concurrent edit B']
+ const outcomes=await Promise.all(candidates.map(name=>api.put(path).send({revision:0,topology:{...samples.saas,name}})))
+ expect(outcomes.map(r=>r.status).sort()).toEqual([200,409])
+ const winner=outcomes.find(r=>r.status===200).body.data
+ const stored=(await api.get(path).expect(200)).body.data
+ expect(stored).toMatchObject({revision:1,name:winner.name})
+ expect(candidates).toContain(stored.name)
+})

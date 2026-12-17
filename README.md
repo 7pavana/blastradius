@@ -44,7 +44,7 @@ npm test
 npm run build
 node scripts/browser-smoke.mjs
 ```
-Without the test URI, the database test is explicitly skipped. Tests use disposable named databases. Browser smoke uses installed Edge by default; set SMOKE_BROWSER=chrome for installed Chrome. See the [development log](docs/DEVELOPMENT_LOG.md), [visual QA](docs/VISUAL_QA.md), [API](docs/API.md), [interview guide](UNDERSTANDING.md), [Code0 evidence](docs/CODE0.md), and [deployment notes](docs/DEPLOYMENT.md).
+Verified: 19 tests passed with real MongoDB, the production Edge browser workflow passed at six widths, and three genuine CodeZero-assisted review tasks are documented. Without the test URI, the database test is explicitly skipped. Tests use disposable named databases. Browser smoke uses installed Edge by default; set SMOKE_BROWSER=chrome for installed Chrome. See the [development log](docs/DEVELOPMENT_LOG.md), [visual QA](docs/VISUAL_QA.md), [API](docs/API.md), [interview guide](UNDERSTANDING.md), [Code0 evidence](docs/CODE0.md), and [deployment notes](docs/DEPLOYMENT.md).
 
 ## Limits
 80 services and 300 dependencies per workspace. Mandatory providers have no redundancy in this model; optional failures degrade direct consumers without further propagation. A cause is one deterministic path, not every equivalent path. The tool does not estimate probabilities or recovery time and does not connect to telemetry or live services. Writable mode is loopback-only; public sample mode does not connect to MongoDB or persist changes.

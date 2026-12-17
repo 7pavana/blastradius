@@ -17,3 +17,5 @@ Base: /api. Success returns data; errors return error.message and optional valid
 | DELETE /projects/:id/runs/:runId | none | Delete a run scoped to its workspace |
 
 Project routes are not available in public sample mode. Object IDs are 24 hexadecimal characters. Topology is {name,services,edges}. Service is {id,name,type,position:{x,y}} and edge is {source,target,kind}. The source consumes the target. HTTP requires at least one unique initial failure; the pure engine can also calculate an empty graph.
+
+Once a run has read and validated the requested revision, it uses that immutable snapshot. A later workspace edit does not cancel the already accepted run or change its source topology.

@@ -40,6 +40,19 @@ describe('model-only outage analysis',()=>{
   expect(result.recovery[1].conditionalOnPriorManual).toBe(true)
   expect(recoveryPlan(samples.cloud,[])).toEqual([])
  })
+ it('groups a three-service mandatory cycle before recovering an outside consumer',()=>{
+  const services=['A','B','C','D'].map(id=>({id}))
+  const edges=[['A','B'],['B','C'],['C','A'],['D','C']].map(([source,target])=>({source,target,kind:'mandatory'}))
+  const r=simulate({services,edges},['A'])
+  expect(state(r,'A')).toMatchObject({state:'failed',depth:0})
+  expect(state(r,'C')).toMatchObject({state:'impacted',depth:1,path:['A','C']})
+  expect(state(r,'B')).toMatchObject({state:'impacted',depth:2,path:['A','C','B']})
+  expect(state(r,'D')).toMatchObject({state:'impacted',depth:2,path:['A','C','D']})
+  expect(r.recovery).toEqual([
+   {groups:[{ids:['A','B','C'],manual:true}],conditionalOnPriorManual:false},
+   {groups:[{ids:['D'],manual:false}],conditionalOnPriorManual:true},
+  ])
+ })
  it('sorts impact and marks modeled single points, not probabilities',()=>{
   const radar=criticality(cart)
   expect(radar[0].affected).toBe(4)
