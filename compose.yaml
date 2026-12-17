@@ -1,0 +1,14 @@
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27029:27017"
+    volumes:
+      - blastradius-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+volumes:
+  blastradius-data:
